@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: 26 26 26;
+    --color-charcoal-light: 45 45 45;
+    --color-gold: 212 175 55;
+    --color-orange: 255 107 53;
+    --color-slate: 100 116 139;
+  }
+
+  body {
+    @apply bg-charcoal text-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    @apply bg-charcoal/80 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:bg-charcoal-light/90 hover:border-white/20;
+  }
+}
