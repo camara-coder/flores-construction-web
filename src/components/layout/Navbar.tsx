@@ -59,7 +59,7 @@ export function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
             <motion.a
               href="#home"
@@ -71,7 +71,7 @@ export function Navbar() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <div className="relative w-24 h-24">
+              <div className="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20">
                 <Image
                   src="/flores-siding-logo.png"
                   alt="Flores Siding LLC Logo"
@@ -80,7 +80,7 @@ export function Navbar() {
                   priority
                 />
               </div>
-              <span className="text-xl font-playfair font-bold text-white hidden sm:block">
+              <span className="text-base sm:text-xl font-playfair font-bold text-white hidden sm:block">
                 {SITE_CONFIG.name}
               </span>
             </motion.a>
@@ -154,7 +154,7 @@ export function Navbar() {
 
             {/* Menu Content */}
             <motion.div
-              className="fixed top-20 left-0 right-0 bottom-0 z-40 md:hidden overflow-y-auto"
+              className="fixed top-16 sm:top-20 left-0 right-0 bottom-0 z-40 md:hidden overflow-y-auto"
               variants={slideDownVariants}
               initial="hidden"
               animate="visible"
