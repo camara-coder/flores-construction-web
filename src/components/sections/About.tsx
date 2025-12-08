@@ -96,7 +96,7 @@ export function About() {
           >
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=1000&fit=crop&q=80"
+                src="/photos/selected/1.jpg"
                 alt="Modern luxury construction project"
                 fill
                 className="object-cover"
@@ -137,7 +137,7 @@ export function About() {
               transition={{ delay: 0.3 }}
             >
               <Image
-                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&h=400&fit=crop&q=80"
+                src="/photos/selected/2.JPEG"
                 alt="Construction team at work"
                 fill
                 className="object-cover"

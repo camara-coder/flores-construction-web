@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { ArrowRight, LucideIcon } from 'lucide-react';
 import { imageZoomVariants } from '@/lib/animations';
+import { useState } from 'react';
 
 interface ServiceCardProps {
   title: string;
@@ -32,6 +33,8 @@ export function ServiceCard({
   features,
   delay = 0,
 }: ServiceCardProps) {
+  const [imageError, setImageError] = useState(false);
+
   return (
     <motion.div
       className="group relative h-[500px] rounded-2xl overflow-hidden cursor-pointer"
@@ -48,13 +51,24 @@ export function ServiceCard({
         initial="initial"
         whileHover="hover"
       >
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        />
+        {imageError ? (
+          // Fallback to regular img tag if Next/Image fails (e.g., for very large files)
+          <img
+            src={image}
+            alt={title}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            onError={() => setImageError(true)}
+            unoptimized={image.endsWith('.png')}
+          />
+        )}
       </motion.div>
 
       {/* Gradient Overlays */}

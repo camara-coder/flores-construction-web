@@ -9,6 +9,7 @@ import {
   staggerItemVariants,
   fadeInVariants,
 } from '@/lib/animations';
+import { useEffect, useRef } from 'react';
 
 /**
  * Award-winning Hero section - The WOW factor
@@ -23,10 +24,20 @@ import {
  */
 export function Hero() {
   const { scrollY } = useScroll();
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Parallax effect: content moves slower than scroll
   const y = useTransform(scrollY, [0, 500], [0, 150]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+
+  // Ensure video plays
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch((error) => {
+        console.error('Video autoplay failed:', error);
+      });
+    }
+  }, []);
 
   const handleScrollToWork = () => {
     const portfolioSection = document.querySelector('#portfolio');
@@ -51,15 +62,17 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         {/* Video element with fallback image */}
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&h=1080&fit=crop&q=80"
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover z-10"
+          poster="/photos/hero/1.jpg"
         >
           <source
-            src="https://cdn.coverr.co/videos/coverr-construction-site-time-lapse-6018/1080p.mp4"
+            src="/photos/hero/hero-video.mp4"
             type="video/mp4"
           />
           {/* Fallback for browsers that don't support video */}
@@ -67,23 +80,22 @@ export function Hero() {
 
         {/* Fallback background image (shown if video doesn't load) */}
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-0"
           style={{
-            backgroundImage:
-              'url(https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&h=1080&fit=crop&q=80)',
+            backgroundImage: 'url(/photos/hero/1.jpg)',
           }}
         />
 
         {/* Cinematic gradient overlay - dark to darker for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/80 to-charcoal/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/75 via-charcoal/85 to-charcoal/95 z-20" />
 
         {/* Additional vignette effect for depth */}
-        <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-charcoal/60" />
+        <div className="absolute inset-0 bg-gradient-radial from-transparent via-charcoal/20 to-charcoal/70 z-20" />
       </div>
 
       {/* Hero Content - Centered with parallax */}
       <motion.div
-        className="relative z-10 h-full flex items-center justify-center"
+        className="relative z-30 h-full flex items-center justify-center"
         style={{ y, opacity }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

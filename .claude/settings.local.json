@@ -8,7 +8,11 @@
       "Bash(npm run dev:*)",
       "Bash(git init:*)",
       "Bash(git remote add:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Flores Siding LLC award-winning website\n\nComplete Next.js 14 website with glassmorphism navbar, video hero section, interactive service cards, masonry portfolio with lightbox, professional contact form, and full responsive design. Built with TypeScript, Tailwind CSS, and Framer Motion.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)",
+      "Bash(dir:*)",
+      "Bash(ls:*)"
     ],
     "deny": [],
     "ask": []
