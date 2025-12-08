@@ -107,14 +107,14 @@ export function Hero() {
             className="space-y-8"
           >
             {/* Pre-title badge */}
-            <motion.div variants={staggerItemVariants} className="inline-block">
+            {/* <motion.div variants={staggerItemVariants} className="inline-block">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 border border-gold/30 backdrop-blur-sm">
                 <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
                 <span className="text-sm font-medium text-gold tracking-wide">
                   AWARD-WINNING CRAFTSMANSHIP
                 </span>
               </div>
-            </motion.div>
+            </motion.div> */}
 
             {/* Main Headline - The Showstopper */}
             <motion.h1
